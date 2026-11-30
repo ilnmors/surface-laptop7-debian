@@ -24,6 +24,7 @@ rm -rf \
   /etc/systemd/system/iio-sensor-proxy.service \
   /etc/systemd/system/iio-sensor-proxy.service.d \
   /etc/dconf/db/local.d/90-surface-autobrightness \
+  /var/lib/surface-autobrightness \
   /usr/lib/systemd/system-sleep/surface-sensors
 
 dconf update 2>/dev/null || true

@@ -27,6 +27,9 @@ MIN_FRAC = 0.06        # never dim below 6% automatically
 MAX_FRAC = 1.00
 MANUAL_COOLDOWN_S = 1.0
 RETRY_MS = 2000
+# The user offset survives restarts (the service is stopped for every suspend), so a dimmed or
+# restored brightness at start no longer becomes the new baseline. systemd StateDirectory.
+STATE_FILE = os.path.join(os.environ.get("STATE_DIRECTORY", "/var/lib/surface-autobrightness"), "offset")
 
 
 def find_backlight():
@@ -68,6 +71,24 @@ class SmoothAutoBrightness:
         self.sensor = None
         self.meas_handler_id = 0
         self.retry_id = 0
+        self.saved_offset = self.load_offset()
+
+    @staticmethod
+    def load_offset():
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as f:
+                return max(-0.45, min(0.45, float(f.read().strip())))
+        except (OSError, ValueError):
+            return None
+
+    def save_offset(self) -> None:
+        try:
+            tmp = STATE_FILE + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(f"{self.user_offset:.4f}\n")
+            os.replace(tmp, STATE_FILE)
+        except OSError as exc:
+            print(f"save offset failed: {exc}", file=sys.stderr, flush=True)
 
     def read_raw(self) -> int:
         with open(self.bl_file, "r", encoding="utf-8") as f:
@@ -115,6 +136,7 @@ class SmoothAutoBrightness:
                 base = lux_to_base_frac(self.last_lux)
                 actual_frac = actual / self.max_bl
                 self.user_offset = max(-0.45, min(0.45, actual_frac - base))
+                self.save_offset()
                 print(
                     f"Manual brightness {actual}/{self.max_bl} ({actual_frac*100:.1f}%); "
                     f"offset={self.user_offset*100:+.1f}%",
@@ -190,13 +212,21 @@ class SmoothAutoBrightness:
             self.last_written_raw = actual
             self.vel = 0.0
             base = lux_to_base_frac(lux)
-            self.user_offset = max(-0.35, min(0.35, (actual / self.max_bl) - base))
+            if self.saved_offset is None:
+                # First run: the brightness the user has now becomes the baseline.
+                self.user_offset = max(-0.35, min(0.35, (actual / self.max_bl) - base))
+                self.save_offset()
+                source = "seeded from current brightness"
+            else:
+                self.user_offset = self.saved_offset
+                source = "restored"
             print(
                 f"Initial lux={lux:.1f}, brightness={actual}/{self.max_bl}, "
-                f"base={base*100:.1f}%, offset={self.user_offset*100:+.1f}%",
+                f"base={base*100:.1f}%, offset={self.user_offset*100:+.1f}% ({source})",
                 flush=True,
             )
-            return
+            if self.saved_offset is None:
+                return
 
         self.last_lux = lux
         desired_frac = max(MIN_FRAC, min(MAX_FRAC, lux_to_base_frac(lux) + self.user_offset))

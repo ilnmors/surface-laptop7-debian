@@ -2553,7 +2553,7 @@ c9afa0e50e1d68010cb4452e8631a73c57b2438b169bf2af4e6e3127a3022319  drivers/files/
 9fdbb5aa2f5879f6f6d5d7f061666fe3de28a3769ea1d43110dba5ea987469d1  drivers/files/rootfs/etc/systemd/system/iio-sensor-proxy.service
 02bfddc8ef6dcea0af55d3d431f0e6ea583a52452ad2ad6c5d1976d02f601953  drivers/files/rootfs/etc/systemd/system/iio-sensor-proxy.service.d/10-surface-sensors.conf
 2d88fe8f1a2b7560d49a9b5697a331e41adf7f55d0fc1752962805c1f57236cf  drivers/files/rootfs/etc/systemd/system/iptsd@.service.d/90-surface-edge.conf
-c3969e1ee94ea1f42efec9c6bf59d850db876a07f6b44fa4e040d50a02dfd6c1  drivers/files/rootfs/etc/systemd/system/surface-autobrightness.service
+6bdcb0f8a71e1620d9d87f6b8c4b76404c1743782dd346472cfe948ac60e32c0  drivers/files/rootfs/etc/systemd/system/surface-autobrightness.service
 7c899e0b7588ecc56259781c8769c29eb6169db6fc52f9d36c3e49f77a34b8b6  drivers/files/rootfs/etc/systemd/system/surface-bluetooth-address@.service
 0a3072614289aa9bd7ab2b3d71cbb17bf239b4b6f996c28e5de2468665a2862a  drivers/files/rootfs/etc/systemd/system/surface-sensors.service
 9c87356b177464e995fbbe1af15b9d79a1e4aefd3a9ee21c914e0a34436943c9  drivers/files/rootfs/etc/systemd/system/systemd-suspend.service.d/50-surface-session-freeze.conf
@@ -2598,7 +2598,7 @@ b60fa9cacc83f84e80792d39a1a2ee277d8574cc2170bedc312e3bf72e8d1a20  drivers/files/
 e85789c0a3b27b5b5035d200242398ddfffbf22754a58b9662016dba6974d404  drivers/files/rootfs/usr/lib/surface-sensors/libhexagonrpc.so.0.4
 88fb3a3d6d2bc19b28961c324fff4ddb01153c0633b3909f18f2132e5188c829  drivers/files/rootfs/usr/lib/surface-sensors/libssc.so.2
 d19b981e5a49381c5091f22e489e01823d079c15e119f82063eac1380265b113  drivers/files/rootfs/usr/lib/surface-sensors/ssccli
-83b5439fee03336edebe8a0f3ea49571b5fb67209a1b662ad3d5f56412cbfb1e  drivers/files/rootfs/usr/lib/surface-sensors/surface-autobrightness.py
+9f6df29742f6093eba73df827c037f1f74ef61ae7c321b967a5f48384156c5e9  drivers/files/rootfs/usr/lib/surface-sensors/surface-autobrightness.py
 ae00f405af39616197951be0642c98e4f271ce45158a93d1f9068cb9b1a0ec8b  drivers/files/rootfs/usr/lib/systemd/system-sleep/95-surface-power-snapshot
 872b4365f242fefacfcdf0b0e7ac8aa7d47ff83d5bca9ee832f6204323cbe4cf  drivers/files/rootfs/usr/lib/systemd/system-sleep/surface-sensors
 53da85997a77ec6cf38fe7895d7f47e8813247be2ac648828825085c5a4ec968  drivers/files/rootfs/usr/local/bin/monitor-sensor
@@ -2691,14 +2691,14 @@ bf8bd8826b985abf5e6347211af927ee7130a5df00cfed5f1517cbcc1134b0c3  drivers/files/
 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  drivers/files/sensors/COPYING.hexagonrpc
 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  drivers/files/sensors/COPYING.iio-sensor-proxy
 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  drivers/files/sensors/COPYING.libssc
-363f9eefdd263a486195ba8ea8080d43e9a6a86764c44260ead8158252fbd2e4  drivers/files/sensors/README.md
+f0f260052eda22fa79de1d898f54b52a5c286610bfea17b3b7225330949bc2b5  drivers/files/sensors/README.md
 e73be096b67d32cecfde633bab84bcb8ec15a5219d6bc5c514e74a9c73d078c9  drivers/files/sensors/packages/libmbim-glib4_1.32.0-1_arm64.deb
 6c34790825abb19889f351938430a1e3a4f263cc55812e00f1ba01399638b94b  drivers/files/sensors/packages/libprotobuf-c1_1.5.1-1_arm64.deb
 3999250f51439530a807174e3dd272402921e16a632848b5acb9528f185a6965  drivers/files/sensors/packages/libqmi-glib5_1.36.0-1_arm64.deb
 cceff190cb19d4638d9bf26cd3688f94f04acde21a79b08e7435f4f88222e21e  drivers/files/sensors/packages/libqrtr-glib0_1.2.2-1+b2_arm64.deb
 6c61e5978d443a151928c7a1519b14d56f39bd216915008a0b026eb6ef35baf2  drivers/files/sensors/patches/0001-apps-std-support-writable-sensor-registry.patch
 c657bda4f4d45c83c0db948d1f0c25931421e644c1629a0ba26e7a97f7169611  drivers/files/sensors/patches/0001-light-use-surface-color-sensor.patch
-910fea5a78561e1c1cc68c67deeb47644b715fdb409294e1b348072b4281aef0  drivers/files/sensors/rollback.sh
+f97269a7cd1cea8d1dc960ec9cc021e8be65f6692dde2282c87e1573d968530e  drivers/files/sensors/rollback.sh
 78e8a60776471453ac72d1dac1fc722e380e55bc05d5d2caa6c5c85f425f6ff2  drivers/files/sensors/root.sha256
 acbb09e471594bbc36dbaf51bb5058198847978ca59aeb363cc1831141603e98  drivers/files/sleep/README.md
 d6d3ae299c3e3e56b21f32290bbe84eae39cb3dc479b385f53dc164fedd58b77  drivers/files/sleep/trace-resume.py

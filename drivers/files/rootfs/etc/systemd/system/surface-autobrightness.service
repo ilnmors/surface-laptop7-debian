@@ -19,6 +19,7 @@ ProtectKernelModules=true
 ProtectControlGroups=true
 RestrictAddressFamilies=AF_UNIX AF_QIPCRTR
 ReadWritePaths=/sys/class/backlight /sys/devices/platform/backlight
+StateDirectory=surface-autobrightness
 
 [Install]
 WantedBy=multi-user.target
