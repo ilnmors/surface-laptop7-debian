@@ -5,7 +5,7 @@ Format: 3.0 (quilt)
 Source: libinput
 Binary: libinput10, libinput-bin, libinput10-udeb, libinput-dev, libinput-tools
 Architecture: any
-Version: 1.28.1-1+deb13u1
+Version: 1.31.3-1
 Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
 Uploaders: Emilio Pozuelo Monfort <pochu@debian.org>, Héctor Orón Martínez <zumbi@debian.org>, Marius Gripsgard <marius@ubports.com>
 Homepage: https://www.freedesktop.org/wiki/Software/libinput/
@@ -22,31 +22,28 @@ Package-List:
  libinput10 deb libs optional arch=any
  libinput10-udeb udeb debian-installer optional arch=any profile=!noudeb profile:v1=!noudeb
 Checksums-Sha1:
- 463c3c6269c128cb24060ecf5a3ec6195ed94ad6 1074349 libinput_1.28.1.orig.tar.gz
- 9ecd51ce68d125b05ccca48ad433c3de04806d9b 13404 libinput_1.28.1-1+deb13u1.debian.tar.xz
+ 1b9456a1cb10640b57ba90ee9c811bfcdaec5e7b 1178294 libinput_1.31.3.orig.tar.gz
+ 8d8fc12d9a05aec1632628a20017c9738acbfc39 11032 libinput_1.31.3-1.debian.tar.xz
 Checksums-Sha256:
- a13f8c9a7d93df3c85c66afd135f0296701d8d32f911991b7aa4273fdd6a42a3 1074349 libinput_1.28.1.orig.tar.gz
- 413b1238c335cced8f2698fc0bc8c0c6605034324a9528d841726ba1d3575f56 13404 libinput_1.28.1-1+deb13u1.debian.tar.xz
+ 1c37348cf34cc1ac85c94f41a978ec6a81613f7146bf994c9457137c4a85a249 1178294 libinput_1.31.3.orig.tar.gz
+ 63fb7733a05cb6767dc05470d7ca5b3cc68675e1ad6a86757e4575754d0f13f6 11032 libinput_1.31.3-1.debian.tar.xz
 Files:
- 34988f66b52814647c01fa72f2c5210d 1074349 libinput_1.28.1.orig.tar.gz
- b0f23b9704d8b9878fb1b7eabaac07fa 13404 libinput_1.28.1-1+deb13u1.debian.tar.xz
+ 2eaa81e1d8df01f5f7e3042c75250b92 1178294 libinput_1.31.3.orig.tar.gz
+ 031e47ca10cc61e42e33ab4b08e7f080 11032 libinput_1.31.3-1.debian.tar.xz
 
 -----BEGIN PGP SIGNATURE-----
 
-iQKmBAEBCgCQFiEERkRAmAjBceBVMd3uBUy48xNDz0QFAmooD3VfFIAAAAAALgAo
-aXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5maWZ0aGhvcnNlbWFuLm5ldDQ2
-NDQ0MDk4MDhDMTcxRTA1NTMxRERFRTA1NENCOEYzMTM0M0NGNDQSHGNhcm5pbEBk
-ZWJpYW4ub3JnAAoJEAVMuPMTQ89EFPMP/21smLWZdY5FNqMjtIhGeMBzUA4gxVRB
-6U/W7h1oQXWdda3WpfyVqrXH2/4uiw2emfJflzaMfuEv9uO0+cwrdQUQLiIE5cPX
-EfL6lm33sCXpOX4YV+C+XigDHmxnaHGwTmnE5fC7Jb9PcY+0ktHQfdGpIQLHTzSK
-1znFbDnJeW9bPrTcHb6Hj3oKhbxRZwM6zT5KuGk/ftoSiMWmH041frttwzjI93ZD
-IadFEfBoem/ahTe7XVTEqzNKRTQvjEHSQQ51nHqfC0qA6o55fqRvMjiJIDglMtQL
-1mKPGWWf2shd3tH2ZwClSo2a8RZVMEEFVbectG9wlcPE0mLWJWkeREoRWweGmVOX
-1/l38QzOPuyZaTZ+uaQTR2q51akMDt64YmuoPNBLPUsdECASDi0wriDe3Kd8BhVv
-FYDBLKgaeMUhE6WRvyfPz1LojwWf9yE0xTD16/dPfiCDZbgsWk8kAmOBR9e1oBRB
-zkjafqKNHP5lvWfOgr5k1ubLWLoL/1TsxfX/8lanyz7zkqkmDjWvZkzNgYpO4STJ
-okBkzRTSQcj4WaR+1Tr5ONpI85PSDK27fM5ByDLy+TUygzLlbVqnYKKLN5g5zRbS
-hFtMHQK8KoQGWKN0faQauqrZNS0iJYRHo9WgKAzCannIYw+zAxlzaqHMt8BlbMF9
-5JineC0f+D0U
-=pEIG
+iQIzBAEBCgAdFiEEdS3ifE3rFwGbS2Yjy3AxZaiJhNwFAmohKQgACgkQy3AxZaiJ
+hNy7sA//SOsdNpAKAhWiSjOGaqUwsB+s24Tslk1hhwChOW9mfCR8DEzHudCIhtbD
+GXrkPSp60s946PqckMvURGrnIxOoC32FNFAKIOVQa4x1iiiutaZ/ETe1D7K+2Qqq
+D5OzmbTPS1u3/h/UR6HcnDXLpY+IUk/S7LsgwA1xGstkHGmy/OqibrQC/cUYaJ3C
+yG+E/zBxVgOXudBQhO9TdTLkDTFB6kOh671b68e289QlmydmATKq0bdauWtcf210
+SGth6TfQBXKoqvOe8x9frYyDUYK/aw7rGBlTGq2ge2ugPiy2XntCckJ8/NUEJ/Rv
+TH3UwN1qkfphwJNrx2RVqfERHudDQoFK/HhZ66Huo5twE4Z1wBjwUXdLqSshQXWA
+R2up8Jk6LrBIAlmbdvcyhYXq0nE3/RV0cN4ULu7EfjS6Q2DZpimYIGBYWjNWhuus
+i7M7/YQqrja2rUAGarlNu75Hq9cQRDIX5pa8xtjU642XEILFEdrsZrOoD1nievjM
+TiBAFORy0h6KMdTuMXhW7H0EQ1YIPCIy9VchG6P+ZGfxEYGBvEku4FkeItfPwaqB
+fITtd7914i7/oweFJdqftbQiPIcCzRCk0aIS5P4m8+0oArtW/UQxIy5MTRLGfMd1
+mHsUJNzEZDw87rGRGMce/jYSCcYLhAcot9CospF+wLZfucBoys4=
+=Bt1m
 -----END PGP SIGNATURE-----

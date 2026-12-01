@@ -5,9 +5,15 @@ surface_init drivers "$@"
 test -d "/lib/modules/$kernel" || { echo 'Apply kernel/setup.sh first.' >&2; exit 1; }
 if dpkg-query -W -f='${Version}' libinput10 2>/dev/null | grep -q .; then
   installed_libinput=$(dpkg-query -W -f='${Version}' libinput10)
-  if dpkg --compare-versions "$installed_libinput" gt '1.28.1-1+deb13u1+surface1'; then
+  if dpkg --compare-versions "$installed_libinput" gt '1.31.3-1+surface1'; then
     echo 'A newer libinput security version is installed; rebase the local patch before restoring this older package.' >&2; exit 1
   fi
+fi
+# Debian forky firmware-qcom-soc (20261019-1+) ships X1E80100-Romulus-tplg.bin; keep sl7-audio-support's tested copy.
+if ! dpkg-divert --list /usr/lib/firmware/qcom/x1e80100/X1E80100-Romulus-tplg.bin | grep -q 'sl7-audio-support'; then
+  sudo dpkg-divert --package sl7-audio-support --add --no-rename \
+    --divert /usr/lib/firmware/qcom/x1e80100/X1E80100-Romulus-tplg.bin.upstream \
+    /usr/lib/firmware/qcom/x1e80100/X1E80100-Romulus-tplg.bin
 fi
 offline_apt "$bundle/drivers/files/debian/*.deb" "$bundle/drivers/files/packages/*.deb" "$bundle/drivers/files/sensors/packages/*.deb"
 restore_tree drivers/files/rootfs

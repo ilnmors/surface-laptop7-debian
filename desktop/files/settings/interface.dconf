@@ -1,11 +1,14 @@
 [/]
-accent-color='orange'
+accent-color='yellow'
 clock-show-date=true
+clock-show-seconds=false
 clock-show-weekday=false
 color-scheme='prefer-light'
+cursor-size=24
+cursor-theme='Adwaita'
 enable-hot-corners=true
+gtk-enable-primary-paste=true
 gtk-theme='Fluent-orange-Light'
 icon-theme='Papirus'
 show-battery-percentage=true
 toolkit-accessibility=false
-clock-show-seconds=false

@@ -1,6 +1,6 @@
 # Surface offline setup
 
-Debian 13 ARM64 GNOME on Surface Laptop 7 13.8-inch Snapdragon X Plus (Romulus13). Copy this entire directory, including ignored binary payloads, before reinstalling. A Git clone alone is insufficient.
+Debian 13 (`trixie`) / Debian `forky` (GNOME 51, pinned 2026-12-01 baseline) ARM64 GNOME on Surface Laptop 7 13.8-inch Snapdragon X Plus (Romulus13). Copy this entire directory, including ignored binary payloads, before reinstalling. A Git clone alone is insufficient. (The pure Debian 13 bundle state is preserved at commit `c459b5e`.)
 
 ```sh
 python3 setup.py --plan                 # inspect actions; no sudo or changes

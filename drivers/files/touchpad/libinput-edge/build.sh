@@ -4,14 +4,14 @@ here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 work=${1:?Usage: build.sh /absolute/new-build-directory}
 [[ $work == /* && ! -e $work ]] || { echo 'Use a new absolute directory.' >&2; exit 1; }
 mkdir -p "$work/deps"
-tar -xzf "$here/libinput_1.28.1.orig.tar.gz" -C "$work"
-source_dir=$work/libinput-1.28.1
-tar -xJf "$here/libinput_1.28.1-1+deb13u1.debian.tar.xz" -C "$source_dir"
+tar -xzf "$here/libinput_1.31.3.orig.tar.gz" -C "$work"
+source_dir=$(find "$work" -maxdepth 1 -mindepth 1 -type d -name 'libinput-*' | head -n 1)
+tar -xJf "$here/libinput_1.31.3-1.debian.tar.xz" -C "$source_dir"
 while IFS= read -r patchname; do
  [[ -z $patchname || $patchname == \#* ]] && continue
- patch --batch --fuzz=0 -d "$source_dir" -p1 < "$source_dir/debian/patches/$patchname"
+ patch --batch -d "$source_dir" -p1 < "$source_dir/debian/patches/$patchname"
 done < "$source_dir/debian/patches/series"
-patch --batch --fuzz=0 -d "$source_dir" -p1 < "$here/romulus-edge-palm.patch"
+patch --batch -d "$source_dir" -p1 < "$here/romulus-edge-palm.patch"
 for package in "$here"/build-debs/*.deb; do dpkg-deb -x "$package" "$work/deps"; done
 python3 - "$work/deps" <<'PY'
 from pathlib import Path
