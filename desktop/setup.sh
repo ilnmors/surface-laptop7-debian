@@ -54,6 +54,9 @@ sudo plymouth-set-default-theme surface-debian
 if [[ -d /lib/modules/$(uname -r) ]]; then sudo update-initramfs -u -k "$(uname -r)"; fi
 
 gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled false
+# Work around Debian forky gnome-weather 50.0-3 BackgroundService gresource bug (120s Overview search timeout).
+gsettings set org.gnome.desktop.search-providers enabled "[]"
+gsettings set org.gnome.desktop.search-providers disabled "['org.gnome.Weather.desktop']"
 
 # Home printer over driverless IPP Everywhere, from the untracked local/site.env (see local.example/site.env).
 # lpadmin -m everywhere queries the printer, so an unreachable printer only skips this step.
