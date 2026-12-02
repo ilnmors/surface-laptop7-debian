@@ -20,6 +20,10 @@ if [[ -x /usr/share/gdm/generate-config ]]; then sudo /usr/share/gdm/generate-co
 mkdir -p "$HOME/.themes" "$HOME/.config"
 for theme in Fluent-Light Fluent-teal-Light Fluent-orange-Light; do
   cp -a "desktop/files/themes/$theme" "$HOME/.themes/"
+  shell_css="$HOME/.themes/$theme/gnome-shell/gnome-shell.css"
+  if [[ -f "$shell_css" ]]; then
+    sed -i "s|url(\"assets/|url(\"file://$HOME/.themes/$theme/gnome-shell/assets/|g" "$shell_css"
+  fi
 done
 if [[ ! -e "$HOME/.config/gtk-4.0" && ! -L "$HOME/.config/gtk-4.0" ]]; then
   ln -s "$HOME/.themes/Fluent-orange-Light/gtk-4.0" "$HOME/.config/gtk-4.0"
