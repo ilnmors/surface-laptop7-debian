@@ -25,10 +25,23 @@ for theme in Fluent-Light Fluent-teal-Light Fluent-orange-Light; do
     sed -i "s|url(\"assets/|url(\"file://$HOME/.themes/$theme/gnome-shell/assets/|g" "$shell_css"
   fi
 done
-if [[ ! -e "$HOME/.config/gtk-4.0" && ! -L "$HOME/.config/gtk-4.0" ]]; then
-  ln -s "$HOME/.themes/Fluent-orange-Light/gtk-4.0" "$HOME/.config/gtk-4.0"
-elif [[ -L "$HOME/.config/gtk-4.0" && ( $(readlink -f "$HOME/.config/gtk-4.0") == "$HOME/.themes/Fluent-Light/gtk-4.0" || $(readlink -f "$HOME/.config/gtk-4.0") == "$HOME/.themes/Fluent-teal-Light/gtk-4.0" ) ]]; then
-  ln -sfn "$HOME/.themes/Fluent-orange-Light/gtk-4.0" "$HOME/.config/gtk-4.0"
+# GTK 4 user CSS: import Fluent orange Light and add desktop/files/gtk-4.0/overrides.css. GTK copies the CSS colour of
+# the "preedit" node into the composing text, so without the override Hangul being composed in the dark terminal is drawn
+# in Fluent Light's near-black text colour. An older symlink straight to a Fluent Light gtk-4.0 folder is replaced.
+gtk4="$HOME/.config/gtk-4.0"
+gtk4_theme="$HOME/.themes/Fluent-orange-Light/gtk-4.0"
+if [[ -L "$gtk4" ]]; then
+  case "$(readlink -f "$gtk4")" in
+    "$HOME/.themes/Fluent-Light/gtk-4.0"|"$HOME/.themes/Fluent-teal-Light/gtk-4.0"|"$gtk4_theme") rm "$gtk4" ;;
+  esac
+fi
+if [[ ! -e "$gtk4" && ! -L "$gtk4" ]] || [[ -f "$gtk4/.sl7-generated" ]]; then
+  mkdir -p "$gtk4"
+  ln -sfn "$gtk4_theme/assets" "$gtk4/assets"
+  for css in gtk.css gtk-dark.css; do
+    { printf '@import url("file://%s/%s");\n\n' "$gtk4_theme" "$css"; cat desktop/files/gtk-4.0/overrides.css; } > "$gtk4/$css"
+  done
+  : > "$gtk4/.sl7-generated"
 fi
 mkdir -p "$HOME/.local/share/gnome-shell/extensions" "$HOME/.config/pipewire/pipewire.conf.d"
 cp -a desktop/files/extensions/. "$HOME/.local/share/gnome-shell/extensions/"

@@ -1,0 +1,8 @@
+/* Appended after the Fluent orange Light import by desktop/setup.sh. */
+
+/* Ptyxis keeps a dark Tokyo Night palette while GTK uses Fluent Light. GTK 4.24 paints the composing (preedit) text
+ * with the CSS colour of the "preedit" node, which inherits Fluent's rgba(0, 0, 0, 0.87): near-black on the dark
+ * terminal. Use the palette's foreground instead. */
+vte-terminal preedit {
+  color: #c0caf5;
+}
