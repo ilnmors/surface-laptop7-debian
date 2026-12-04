@@ -1,0 +1,40 @@
+#!/bin/bash
+# Guard against the ath12k_wifi7_pci -110 suspend-abort loop (2026-12-03: 929 retries drained the battery).
+# Does nothing on normal sleeps; only unbinds 0004:01:00.0 if ath12k already wedged with -110 / ESHUTDOWN.
+
+compatible=${SURFACE_ATH12K_COMPATIBLE:-/proc/device-tree/compatible}
+dev=0004:01:00.0
+drv_link="/sys/bus/pci/devices/${dev}/driver"
+flag=/run/surface-ath12k-guard.driver
+
+[[ -r $compatible ]] && tr '\0' '\n' <"$compatible" | grep -qx 'microsoft,romulus13' || exit 0
+
+case ${1:-} in
+  pre)
+    rm -f "$flag"
+    [[ -L $drv_link ]] || exit 0
+    if journalctl -b 0 --since "120 seconds ago" --no-pager -q 2>/dev/null \
+       | grep -qE 'ath12k_pci_pm_suspend.*returns -110|ath12k_wifi7_pci 0004:01:00\.0: failed to suspend core: -110|wlP4p1s0.*Cannot send after transport endpoint shutdown'; then
+      drv=$(basename "$(readlink -f "$drv_link")")
+      logger -t surface-ath12k-guard "ath12k wedged (-110/ESHUTDOWN); unbinding ${dev} from ${drv} so suspend can succeed"
+      if printf '%s' "$dev" >"${drv_link}/unbind"; then
+        printf '%s\n' "$drv" >"$flag"
+      else
+        logger -t surface-ath12k-guard "failed to unbind ${dev} from ${drv}"
+      fi
+    fi
+    ;;
+  post)
+    if [[ -r $flag ]]; then
+      drv=$(<"$flag")
+      rm -f "$flag"
+      sleep 1
+      if [[ -w "/sys/bus/pci/drivers/${drv}/bind" && ! -L $drv_link ]]; then
+        logger -t surface-ath12k-guard "rebinding ${dev} to ${drv} after resume"
+        printf '%s' "$dev" >"/sys/bus/pci/drivers/${drv}/bind" || \
+          logger -t surface-ath12k-guard "failed to rebind ${dev} to ${drv}"
+      fi
+    fi
+    ;;
+esac
+exit 0

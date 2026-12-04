@@ -30,6 +30,8 @@ a294a48a15fce5994b7c07584c306929903f82d07619d29f2ce5bba62d2aa705  desktop/files/
 acc2454b43a42e82a2d468a53c36588c9434ab0adeb97b3cb04399fa8a11eb31  desktop/files/debian/libvte-2.91-common_0.80.1-1_arm64.deb
 a66fa824a217bcd7326d5adb8b910da99b621757603274001f1db01dd0d97a0b  desktop/files/debian/papirus-icon-theme_20250501-1_all.deb
 917b0767db80066c46ffce676f8d6136272db7ea1878b4384f589698632b58d4  desktop/files/debian/python3-ibus-1.0_1.5.32-2_all.deb
+8c29cd9ce6155fc9498fe6162cd665ec25c1041bf9c968d602078dfb740b8bff  desktop/files/debian/wl-clipboard_2.3.0-1_arm64.deb
+13d73aa67c57a33bd850fa998bf3bdecd7b8ec5d84efc123ab9f5112336fc269  desktop/files/debian/xclip_0.13-4+b3_arm64.deb
 fc96c6306dc06d38aff1c77253ecfb141ad18ee322cbe9c0f7d6f59e7a287d96  desktop/files/defaults/20-surface-desktop
 be71da29209bccdc1e5a41e92bafec25b2aa5df1eb24b31f01bd9d35239a9c92  desktop/files/defaults/21-surface-korean
 3d45a0e4e022b5b3d499930aaef5b302e517c1d3a365e7718788364105ec792c  desktop/files/defaults/22-surface-light
@@ -271,7 +273,7 @@ b3dd7614ac93f5c82ef66db3d1bcd9efe0981d414c2947e9ae3c75a52a444d25  desktop/files/
 dadb4cf49fffeacadd6c26bc9ceff73f0e920a5154bffed2a48b215c7c7ca750  desktop/files/themes/Fluent-Light/gnome-shell/assets/window-close-active.svg
 6e00bec0e8f8bc4f3b55afa221556546e5d36c471a4bfcec6edc16ed747a8edb  desktop/files/themes/Fluent-Light/gnome-shell/assets/window-close-hover.svg
 1a8c8019d8f70269519f19b89b227580cc995dda8d6266b93585eda7d5707b7e  desktop/files/themes/Fluent-Light/gnome-shell/assets/window-close.svg
-f38e1021165d8a079e02d496248c9f1f225ced55f0badc8ae7549f47c1c732bd  desktop/files/themes/Fluent-Light/gnome-shell/gnome-shell.css
+b43625f0f6f87d007b7de68b806d6bcddf3ccb86d5fc47a42605c2aa9ae4550b  desktop/files/themes/Fluent-Light/gnome-shell/gnome-shell.css
 294d848f58bf80faa829451e51326ce1d54a0faec0cf67b28f6c2a1db9096316  desktop/files/themes/Fluent-Light/gnome-shell/pad-osd.css
 713f60ef93d00b0d1fac2e4191425366e1286e4d4a7f7360be1b62822c1c92b1  desktop/files/themes/Fluent-Light/gtk-2.0/apps.rc
 66b276f535df3a67ee8f92a5e3b03930079502185c8e7e076a6740bebeb86d43  desktop/files/themes/Fluent-Light/gtk-2.0/assets/border.png
@@ -2439,7 +2441,7 @@ d55a94f2289849f8528af0063925a4e686086cd485852ced502d64296af69fbb  desktop/files/
 cc8ebe699ab9e73620c689f2f9b57414ae42c86e8b33bf3c0bee7e969df999f7  desktop/files/topbar/gnome-shell.before.css
 dc2ea39777a7335b87972ecb0bfe839f655df030ed64c0cf430409b5cb392f32  desktop/files/topbar/openbar-v49.zip
 f1401878ada06e469ae7121fc795117acb2b976c51cd18d462e34e46b137e119  desktop/files/topbar/panel.before.dconf
-99f5964cb67266e204b2460dacfde4e05a9b051118fb76114b36adc512c5e166  desktop/files/topbar/panel.css
+663bb97a9239ef61eb069e689befedcfb5ec59730af012255260d559bd6761f8  desktop/files/topbar/panel.css
 03c4de5e6d987f7f4a377159998fc78405b3ef357bb9cbf002c59eba9bcaffae  desktop/setup.py
 8a998d146a5951e18198b63377f79fc46259f6e13fa1fe5697030f43e6067238  desktop/setup.sh
 f5c2846ce073d508c5d6cbd7a787f26cf87cd0ab369024c48994434957fca78f  drivers/PLAN.txt
@@ -2599,6 +2601,7 @@ e85789c0a3b27b5b5035d200242398ddfffbf22754a58b9662016dba6974d404  drivers/files/
 88fb3a3d6d2bc19b28961c324fff4ddb01153c0633b3909f18f2132e5188c829  drivers/files/rootfs/usr/lib/surface-sensors/libssc.so.2
 d19b981e5a49381c5091f22e489e01823d079c15e119f82063eac1380265b113  drivers/files/rootfs/usr/lib/surface-sensors/ssccli
 9f6df29742f6093eba73df827c037f1f74ef61ae7c321b967a5f48384156c5e9  drivers/files/rootfs/usr/lib/surface-sensors/surface-autobrightness.py
+fb0ee02d8161bd0391410d1fe1c7003785807b7b8a6926d5b9ad36693c96baa2  drivers/files/rootfs/usr/lib/systemd/system-sleep/50-surface-ath12k-guard
 ae00f405af39616197951be0642c98e4f271ce45158a93d1f9068cb9b1a0ec8b  drivers/files/rootfs/usr/lib/systemd/system-sleep/95-surface-power-snapshot
 872b4365f242fefacfcdf0b0e7ac8aa7d47ff83d5bca9ee832f6204323cbe4cf  drivers/files/rootfs/usr/lib/systemd/system-sleep/surface-sensors
 53da85997a77ec6cf38fe7895d7f47e8813247be2ac648828825085c5a4ec968  drivers/files/rootfs/usr/local/bin/monitor-sensor
@@ -2700,7 +2703,7 @@ cceff190cb19d4638d9bf26cd3688f94f04acde21a79b08e7435f4f88222e21e  drivers/files/
 c657bda4f4d45c83c0db948d1f0c25931421e644c1629a0ba26e7a97f7169611  drivers/files/sensors/patches/0001-light-use-surface-color-sensor.patch
 f97269a7cd1cea8d1dc960ec9cc021e8be65f6692dde2282c87e1573d968530e  drivers/files/sensors/rollback.sh
 78e8a60776471453ac72d1dac1fc722e380e55bc05d5d2caa6c5c85f425f6ff2  drivers/files/sensors/root.sha256
-acbb09e471594bbc36dbaf51bb5058198847978ca59aeb363cc1831141603e98  drivers/files/sleep/README.md
+a18861c9aa0937f7d860d633baca6e0bafde727549882a01e5b682262e98e817  drivers/files/sleep/README.md
 d6d3ae299c3e3e56b21f32290bbe84eae39cb3dc479b385f53dc164fedd58b77  drivers/files/sleep/trace-resume.py
 44f096ab81562ae7d87d80660ada969c5684b7a2758a06ae31df39ed487be68f  drivers/files/touchpad/README.md
 895564d6a1d506e8f40f20102310084aa766a942f6a54f5861e1515cdcf8a859  drivers/files/touchpad/click-drag/README.md
